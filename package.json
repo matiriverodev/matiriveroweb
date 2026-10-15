@@ -1,7 +1,7 @@
 {
-  "name": "mrivero_web",
+  "name": "matirivero_web",
   "version": "1.0.0",
-  "description": "landing page initial mrivero",
+  "description": "landing page initial matirivero",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
