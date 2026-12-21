@@ -7,7 +7,7 @@ La web personal de Matias Ezequiel Rivero presenta su mirada sobre código, IA y
 - `public/index.html` contiene la navegación, la presentación, los enlaces, el pie y los metadatos SEO y Open Graph.
 - `public/styles/main.css` define el tema oscuro, los acentos en cian, la distribución con Flexbox, los tamaños fluidos, la disposición en columna hasta 36 rem y la animación de entrada opcional.
 - `public/assets/` contiene las fuentes en uso de Bricolage Grotesque, el ícono de Instagram, el logo blanco y la portada de Open Graph de 1200 × 630 px.
-- `src/index.js` está vacío. La página funciona sin cargar JavaScript.
+- `src/index.js` está vacío. La rama de la etapa 3 carga `public/scripts/particles.js` para el fondo de la portada. Sin JavaScript se conserva el degradado original y la página sigue siendo funcional.
 - `package.json` no declara dependencias ni un proceso de compilación. El comando de prueba no ejecuta pruebas reales.
 
 ## Presentación — Publicada
@@ -106,3 +106,19 @@ De los ocho archivos retirados en la limpieza manual anterior, la variante Regul
 **Recuperación** · Si falla una publicación, pausar la automatización, [restaurar los archivos desde hPanel](https://www.hostinger.com/support/4283700-how-to-restore-backups-at-hostinger/) seleccionando la fecha del respaldo y la carpeta `domains/matirivero.com/public_html` y verificar el sitio antes de reintentar. Evitar desplegar la nueva estructura desde `./`.
 
 **Cierre** · Se verificó la publicación de los ocho archivos de `public/` sin cambios en las URL. La documentación, la configuración y los recursos sin uso quedaron fuera de `public_html`.
+
+### Etapa 3 — Fondo interactivo de partículas «Entre llaves»
+
+**Estado** · Implementación y verificación local completadas. Matias aprobó el resultado visual. Quedan pendientes la integración en `main` y la publicación.
+
+**Rama** · `etapa-3-fondo-particulas`, creada desde `main` local en `748e417`. Al iniciar la etapa, `origin/main` estaba en `dfd72af`.
+
+**Diseño** · Dos curvas de partículas cian sobre carbón enmarcan la presentación. En pantallas angostas se concentran en esquinas opuestas. Se mantienen el contenido, los enlaces y la animación de entrada existente.
+
+**Interacción** · Tres capas decorativas de Canvas 2D se dibujan al iniciar y al cambiar el tamaño del fondo. CSS las desplaza en sentido contrario al cursor hasta 4, 10 y 20 px por eje. Vuelven al origen en 700 ms al salir de la presentación, cancelar el puntero o perder el foco de la ventana. En pantallas táctiles, incluidas las híbridas, y con movimiento reducido, el fondo permanece estático.
+
+**Mantenimiento** · En `public/scripts/particles.js`, cada entrada de `layers` define el recorrido por eje, la cantidad base, el radio y la opacidad. Si aumenta el recorrido máximo, mantener `--bleed` en `public/styles/main.css` por encima de ese valor para que los bordes del lienzo queden fuera de la vista. El contenedor decorativo está oculto a los lectores de pantalla y deja pasar los clics.
+
+**Verificación local** · Chrome a 320, 390, 576, 577, 768, 1024, 1366 y 1440 px. Se comprobó la posición estable del título y los botones, el desplazamiento diferenciado y el retorno gradual con mouse, la emulación táctil hasta 576 px y el cambio de preferencia de movimiento. Se revisaron capturas a 390 y 1366 px. Los nueve archivos públicos respondieron correctamente. Se verificaron el foco de los siete enlaces y el salto al contenido. Sin desbordes horizontales, solicitudes fallidas ni mensajes de consola.
+
+**Pendiente** · Tras una publicación autorizada, verificar en producción los nueve archivos, incluido `scripts/particles.js`, y actualizar el inventario. No se probó en dispositivos físicos ni se midió el rendimiento en hardware móvil.
