@@ -10,6 +10,12 @@
     src: url(../assets/fonts/BricolageGrotesque_Light.ttf) format('truetype');
     font-weight: 300;
 }
+@font-face {
+    font-display: swap;
+    font-family: 'bricolage';
+    src: url(../assets/fonts/BricolageGrotesque_Regular.ttf) format('truetype');
+    font-weight: 400;
+}
 :root {
     --principal: #123c4a; /*azul petróleo oscuro*/
     --acento: #19c3d1; /*cian eléctrico*/
@@ -96,26 +102,22 @@ main {
     text-wrap: balance;
 }
 h1 {
-    font: bold clamp(1.5rem, 3vw, 2.5rem)/1.2 'bricolage', sans-serif;
-    letter-spacing: -.035em;
+    font: bold clamp(1.75rem, 9.5vw, 5.5rem)/1.05 'bricolage', sans-serif;
+    letter-spacing: -.045em;
 }
 h1 span {
-    display: inline-block;
-    margin-top: .1em;
-    font-size: clamp(2.5rem, 13vw, 7rem);
-    line-height: 1;
-    letter-spacing: -.055em;
     color: var(--acento);
+}
+.author-name {
+    margin-top: clamp(1.25rem, 3vh, 2rem);
+    font: 400 clamp(.875rem, 1.5vw, 1rem)/1.5 'bricolage', sans-serif;
+    letter-spacing: .2em;
+    color: var(--texto_secundario);
 }
 .presentacion {
     max-width: 44rem;
     margin-top: clamp(1.25rem, 3vh, 2rem);
     font-size: clamp(1.125rem, 2vw, 1.5rem);
-}
-.presentacion p + p {
-    margin-top: 1rem;
-    color: var(--texto_secundario);
-    font-size: .85em;
 }
 .acciones, .novedades {
     display: flex;
