@@ -1,4 +1,5 @@
-/assets/imgs/*
-!/assets/imgs/logo_matirivero_white.png
-!/assets/imgs/logo_matirivero_black.png
-!/assets/imgs/portada.png
+/public/assets/imgs/*
+!/public/assets/imgs/logo_matirivero_white.png
+!/public/assets/imgs/portada.png
+/resources/imgs/*
+!/resources/imgs/logo_matirivero_black.png

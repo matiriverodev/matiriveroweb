@@ -4,9 +4,9 @@
 
 La web personal de Matias Ezequiel Rivero presenta su mirada sobre código, IA y nuevas tecnologías. La página estática presenta su trabajo en desarrollo de software y automatización de tareas. Destaca los enlaces a GitHub y al correo de contacto. El indicador «Sitio en constante desarrollo» y el enlace a Instagram aparecen debajo.
 
-- `index.html` contiene la navegación, la presentación, los enlaces, el pie y los metadatos SEO y Open Graph.
-- `styles/main.css` define el tema oscuro, los acentos en cian, la distribución con Flexbox, los tamaños fluidos, la disposición en columna hasta 36 rem y la animación de entrada opcional.
-- `assets/` contiene las fuentes Bricolage Grotesque, el ícono de Instagram, ambos logos y la portada de Open Graph de 1200 × 630 px.
+- `public/index.html` contiene la navegación, la presentación, los enlaces, el pie y los metadatos SEO y Open Graph.
+- `public/styles/main.css` define el tema oscuro, los acentos en cian, la distribución con Flexbox, los tamaños fluidos, la disposición en columna hasta 36 rem y la animación de entrada opcional.
+- `public/assets/` contiene las fuentes en uso de Bricolage Grotesque, el ícono de Instagram, el logo blanco y la portada de Open Graph de 1200 × 630 px.
 - `src/index.js` está vacío. La página funciona sin cargar JavaScript.
 - `package.json` no declara dependencias ni un proceso de compilación. El comando de prueba no ejecuta pruebas reales.
 
@@ -20,13 +20,15 @@ En Chrome a 320, 390, 768 y 1366 px de ancho, el título ocupa dos líneas y la 
 
 ## Flujo de trabajo
 
-Idea → debate con IA → incorporación al plan tras la aprobación explícita de Matias → implementación con Codex CLI.
+Idea → debate con IA → incorporación al plan tras la aprobación explícita de Matias → implementación con Codex CLI en una rama por etapa → verificación → merge autorizado en `main` → eliminación de la rama.
+
+Al iniciar cada etapa, crear una rama desde `main` actualizada y reutilizarla en todas sus fases. Tras confirmar en GitHub que el merge se completó y que no queda trabajo sin integrar, eliminar la rama local y la remota si existe. Las verificaciones de producción se realizan sobre la versión integrada.
 
 Las instrucciones para cada sesión y las convenciones de código están en [AGENTS.md](AGENTS.md). Los estados posibles son pendiente, en curso o completada.
 
 ## Despliegue en producción
 
-Hostinger publica `https://matirivero.com/` desde el repositorio de GitHub `matiriverodev/matiriveroweb`. Cada push a `main` activa el despliegue automático desde la raíz del repositorio (`./`) hacia `public_html`, incluso si solo cambia la documentación. Publicar con autorización de Matias.
+Hostinger publica `https://matirivero.com/` desde la rama `main` de `matiriverodev/matiriveroweb`. Matias confirmó que pausó el despliegue automático hasta la migración de la etapa 2. El origen configurado sigue siendo `./` y el destino es `public_html`. Publicar con autorización de Matias.
 
 El 19 de diciembre de 2026, hPanel mostró el despliegue del commit `5d35ba4a` como completado. Para verificar cada publicación, comparar el commit de `main` con el que figura en «Todos los despliegues» y revisar el sitio en producción.
 
@@ -34,7 +36,7 @@ Matias confirmó que eliminó manualmente de producción los ocho archivos inter
 
 ### Inventario para la migración
 
-La web utiliza ocho archivos. Las rutas de la tabla son relativas a la raíz actual y deberán conservarse dentro de `public/`.
+La web utiliza ocho archivos. Las rutas de la tabla son relativas a `public/`, la raíz local de la web.
 
 | Uso | Archivos |
 | --- | --- |
@@ -42,13 +44,13 @@ La web utiliza ocho archivos. Las rutas de la tabla son relativas a la raíz act
 | Tipografías | `assets/fonts/BricolageGrotesque_Bold.ttf`, `assets/fonts/BricolageGrotesque_Light.ttf`, `assets/fonts/BricolageGrotesque_Regular.ttf` |
 | Imágenes y vista previa al compartir | `assets/imgs/logo_matirivero_white.png`, `assets/icons/icon-instagram.png`, `assets/imgs/portada.png` |
 
-De los ocho archivos retirados, la variante Regular ahora se usa en la firma y debe volver a producción en el próximo despliegue. Los otros siete quedan fuera de la carpeta pública.
+De los ocho archivos retirados, la variante Regular ahora se usa en la firma y debe volver a producción en el próximo despliegue. Los otros siete quedan fuera de la carpeta pública. Las rutas siguientes corresponden al despliegue anterior.
 
 - **Documentación y configuración** — `PLAN.md`, `package.json` y `.gitignore`.
 - **Código sin uso** — `src/index.js` está vacío y el HTML no lo carga.
 - **Recursos sin uso actual** — `assets/imgs/logo_matirivero_black.png` y las variantes SemiBold y ExtraBold de Bricolage Grotesque en `assets/fonts/`.
 
-El nuevo `AGENTS.md` también quedará en la raíz del repositorio, fuera de `public/`.
+`AGENTS.md` también queda en la raíz del repositorio, fuera de `public/`.
 
 ## Etapas aprobadas
 
@@ -71,26 +73,36 @@ El nuevo `AGENTS.md` también quedará en la raíz del repositorio, fuera de `pu
 
 ### Etapa 2 — Organización del proyecto y despliegue selectivo
 
-**Estado** · Pendiente
+**Estado** · En curso
+
+**Rama** · `etapa-2-despliegue-selectivo`, creada desde `main` en `ea2b887` tras comprobar la referencia en GitHub.
 
 **Objetivo** · Publicar automáticamente solo los archivos que usa la web, sin repetir la limpieza manual ni cambiar las URL de producción.
 
 **Alcance** · Separar los archivos públicos de los internos, adoptar nombres de clases CSS en inglés y cambiar el directorio de origen en Hostinger. Conservar el repositorio, la rama `main`, el destino `public_html`, el diseño y el contenido existente al iniciar la migración.
 
-#### Estructura prevista
+#### Estructura local
 
-- `public/` contendrá los ocho archivos del inventario, con `index.html` en su raíz y las carpetas `styles/` y `assets/` debajo.
-- `resources/` guardará el logo negro y las dos fuentes sin uso.
-- `src/index.js`, `AGENTS.md`, `PLAN.md`, `.gitignore` y `package.json` permanecerán fuera de `public/`.
+- `public/` contiene los ocho archivos del inventario, con `index.html` en su raíz y las carpetas `styles/` y `assets/` debajo.
+- `resources/` guarda el logo negro y las dos fuentes sin uso.
+- `src/index.js`, `AGENTS.md`, `PLAN.md`, `.gitignore` y `package.json` permanecen fuera de `public/`.
 
 | Fase | Objetivo y alcance | Criterio de verificación | Estado |
 | --- | --- | --- | --- |
-| 1. Preparación | Registrar la configuración vigente, respaldar `public_html` y comprobar cómo seleccionar `public/` en Hostinger. | Hay una copia recuperable, se conoce cómo restaurarla y se identificó dónde cambiar el origen. | Pendiente |
-| 2. Organización local | Distribuir los archivos según la estructura prevista y conservar las rutas relativas. | Al servir `public/` como raíz, cargan los ocho archivos sin añadir `/public/` a las URL. | Pendiente |
-| 3. Clases en inglés | Renombrar las clases existentes en español y actualizar todos sus selectores y referencias. | Las clases están en inglés. La comparación en móvil y escritorio confirma que se conservan diseño, textos, foco e interacciones. | Pendiente |
-| 4. Migración en Hostinger | Con autorización, pausar el despliegue automático antes del push a `main`, subir los cambios, seleccionar `public/` como origen y desplegar. | hPanel indica `main`, origen `public/`, destino `public_html` y despliegue completado para el commit esperado. | Pendiente |
+| 1. Preparación | Registrar la configuración vigente, respaldar `public_html` y comprobar cómo seleccionar `public/` en Hostinger. | Hay una copia recuperable, se conoce cómo restaurarla y se identificó dónde cambiar el origen. | En curso |
+| 2. Organización local | Distribuir los archivos según la estructura prevista y conservar las rutas relativas. | Al servir `public/` como raíz, cargan los ocho archivos sin añadir `/public/` a las URL. | Completada |
+| 3. Clases en inglés | Renombrar las clases existentes en español y actualizar todos sus selectores y referencias. | Las clases están en inglés. La comparación en móvil y escritorio confirma que se conservan diseño, textos, foco e interacciones. | Completada |
+| 4. Migración en Hostinger | Confirmar que el despliegue automático sigue pausado. Con autorización, integrar la rama de la etapa en `main`, verificar el merge en GitHub y eliminar la rama según el flujo acordado. Seleccionar `public/` como origen y desplegar con autorización. | hPanel indica `main`, origen `public/`, destino `public_html` y despliegue completado para el commit esperado. | En curso |
 | 5. Validación y cierre | Revisar producción, comprobar que no queden archivos internos de despliegues anteriores y reactivar el despliegue automático. | Los ocho archivos públicos cargan, las rutas internas antiguas y nuevas no exponen su contenido y hPanel muestra la automatización activa. | Pendiente |
 
-**Recuperación** · Si falla la publicación, mantener pausada la automatización, restaurar la copia de `public_html` y verificar el sitio antes de reintentar. Evitar desplegar la nueva estructura desde `./`.
+#### Verificaciones del 21 de diciembre de 2026
+
+- **Preparación** · La [guía de Git de Hostinger](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/) distingue el directorio de origen del repositorio (`public/` en la migración) del directorio de destino (`public_html`). El MCP de Hostinger no expuso una operación para editar el origen de la integración de GitHub. Falta confirmar en hPanel cómo cambiarlo en la conexión existente una vez que `main` incluya `public/`. Antes de desplegar, comprobar que la automatización siga pausada.
+- **Integración** · Matias autorizó el commit, el push y el merge de la etapa con el despliegue automático pausado. Se tomó como referencia su confirmación de la pausa. El MCP no permitió consultar el interruptor de hPanel. Verificar el origen antes de desplegar.
+- **Respaldo manual** · Hostinger completó el respaldo de la cuenta el 21/12/2026 a las 12:48 ART. Se verificó en el catálogo la copia de archivos de las 12:45 ART (instantánea `d1861b30`, 1.661.831.375 bytes). En producción se observó `domains/matirivero.com/public_html` con `index.html`, `assets/`, `styles/` y `.git/`. Para recuperar el sitio, seleccionar solo esa carpeta de la copia de archivos. No se ensayó la restauración.
+- **Organización local** · Con `public/` como raíz HTTP, los ocho archivos respondieron con el contenido esperado. Las rutas de documentación, configuración, JavaScript sin uso, recursos retirados en ambas ubicaciones y `/public/index.html` devolvieron 404. Los nueve recursos binarios se conservaron sin cambios.
+- **Clases y presentación** · En HTML y CSS solo cambiaron cinco nombres de clase. En Chrome a 320, 390, 576, 577, 768 y 1366 px, las capturas antes y después fueron idénticas en reposo, con foco en el salto al contenido y en proyectos, y con el puntero sobre proyectos. Se comprobaron los destinos de los enlaces en el HTML, el foco de los siete enlaces, el salto al contenido, el movimiento reducido, las fuentes y las imágenes. Sin desbordes horizontales, solicitudes fallidas ni mensajes de consola.
+
+**Recuperación** · Si falla la publicación, mantener pausada la automatización, [restaurar los archivos desde hPanel](https://www.hostinger.com/support/4283700-how-to-restore-backups-at-hostinger/) seleccionando la fecha del respaldo y la carpeta `domains/matirivero.com/public_html` y verificar el sitio antes de reintentar. Evitar desplegar la nueva estructura desde `./`.
 
 **Cierre** · Al completar las verificaciones, actualizar la configuración vigente y el inventario en este plan con el resultado observado.
