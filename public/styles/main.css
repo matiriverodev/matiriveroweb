@@ -46,7 +46,7 @@ img {
     max-width: 100%;
     height: auto;
 }
-.saltar {
+.skip-link {
     position: absolute;
     top: 1rem;
     left: 1rem;
@@ -54,7 +54,7 @@ img {
     padding: .75rem;
     background: var(--fondo_secundario);
 }
-.saltar:not(:focus) {
+.skip-link:not(:focus) {
     transform: translateY(calc(-100% - 2rem));
 }
 nav, footer {
@@ -114,21 +114,21 @@ h1 span {
     letter-spacing: .2em;
     color: var(--texto_secundario);
 }
-.presentacion {
+.introduction {
     max-width: 44rem;
     margin-top: clamp(1.25rem, 3vh, 2rem);
     font-size: clamp(1.125rem, 2vw, 1.5rem);
 }
-.acciones, .novedades {
+.actions, .updates {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 1rem;
 }
-.acciones {
+.actions {
     margin-top: clamp(1.5rem, 4vh, 2.5rem);
 }
-.acciones a {
+.actions a {
     justify-content: center;
     gap: .625rem;
     max-width: 100%;
@@ -137,23 +137,23 @@ h1 span {
     border-radius: .625rem;
     font: bold 1rem/1.25 'bricolage', sans-serif;
 }
-.acciones a:is(:hover, :focus-visible) {
+.actions a:is(:hover, :focus-visible) {
     border-color: var(--acento);
 }
-.acciones .proyectos {
+.actions .projects {
     background: var(--acento);
     border-color: var(--acento);
     color: var(--fondo_principal);
 }
-.acciones .proyectos:is(:hover, :focus-visible) {
+.actions .projects:is(:hover, :focus-visible) {
     background: #52dce6;
 }
-.novedades {
+.updates {
     margin-top: 1.25rem;
     color: var(--texto_secundario);
     font-size: .875rem;
 }
-.novedades p::before {
+.updates p::before {
     content: "";
     display: inline-block;
     width: .5rem;
@@ -162,10 +162,10 @@ h1 span {
     border-radius: 50%;
     background: var(--acento);
 }
-.novedades a {
+.updates a {
     gap: .5rem;
 }
-.novedades img {
+.updates img {
     width: 1.125rem;
 }
 footer {
@@ -182,7 +182,7 @@ footer span {
     color: var(--acento);
 }
 @media (max-width: 36rem) {
-    nav, .novedades {
+    nav, .updates {
         flex-direction: column;
         gap: .75rem;
     }
@@ -192,12 +192,12 @@ footer span {
     nav img {
         width: 8rem;
     }
-    .acciones {
+    .actions {
         flex-direction: column;
         width: min(100%, 20rem);
         align-items: stretch;
     }
-    .novedades {
+    .updates {
         gap: .25rem;
     }
 }
